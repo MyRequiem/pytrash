@@ -31,7 +31,8 @@ B<-f>, B<--find> <pattern>
     Search for files and directories in the trash.
 
 B<-r>, B<--restore> [pattern]
-    List files and directories in the trash, allowing you to restore them. If a pattern is specified, only matching items are displayed.
+    List files and directories in the trash, allowing you to restore them.
+    If a pattern is specified, only matching items are displayed.
 
 B<-c>, B<--clear>
     Empty the trash.
