@@ -19,7 +19,7 @@ from pathlib import Path
 def get_full_path(file_path: str) -> str:
     """Expand user directory and return an absolute normalized path string."""
     cleaned = file_path.rstrip("/") or "/"
-    return str(Path(cleaned).expanduser().resolve(strict=False))
+    return os.path.abspath(Path(cleaned).expanduser())  # noqa: PTH100
 
 
 def get_trash_path() -> list[str]:
