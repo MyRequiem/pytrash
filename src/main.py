@@ -15,6 +15,7 @@ from __future__ import annotations
 import errno
 import os
 import shutil
+import socket
 import stat
 import subprocess
 import sys
@@ -149,13 +150,13 @@ class Main:
             if stat.S_ISFIFO(mode):
                 os.mkfifo(dst, stat.S_IMODE(mode))
                 src.unlink()
-            elif (
-                stat.S_ISSOCK(mode)
-                or stat.S_ISCHR(mode)
-                or stat.S_ISBLK(mode)
-            ):
-                # Special device/socket nodes cannot be copied across FS;
-                # unlink the source node so the user's request succeeds.
+            elif stat.S_ISSOCK(mode):
+                with socket.socket(socket.AF_UNIX) as sock:
+                    sock.bind(str(dst))
+                dst.chmod(stat.S_IMODE(mode))
+                src.unlink()
+            elif stat.S_ISCHR(mode) or stat.S_ISBLK(mode):
+                dst.touch()
                 src.unlink()
             else:
                 shutil.move(str(src), str(dst))
@@ -255,7 +256,12 @@ class Main:
             )
 
             restore_dir.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(selected), str(restore_dir / selected.name))
+            self._relocate_entry(
+                selected,
+                restore_dir / selected.name,
+                selected.lstat().st_mode,
+            )
+
             info_file.unlink()
             print(f" {clrs['lgreen']}Ok{clrs['reset']}")
             return
