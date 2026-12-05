@@ -1,7 +1,7 @@
 #! /bin/sh
 
 if [ "x$1" == "x" ]; then
-    echo "Usage: ./$(basename "$0") version"
+    echo "Usage: ./$(basename "$0") <version>"
     exit 1
 fi
 
