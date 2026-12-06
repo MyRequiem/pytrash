@@ -11,11 +11,11 @@
 * display the trash size
 
 ##### Build and install:
-1. `~# wget https://github.com/MyRequiem/pytrash/archive/1.1.5/pytrash-1.1.5.tar.gz`
-2. `~# tar -xvzf pytrash-1.1.5.tar.gz`
-3. `~# cd pytrash-1.1.5/slackbuild`
+1. `~# wget https://github.com/MyRequiem/pytrash/archive/2.0.0/pytrash-2.0.0.tar.gz`
+2. `~# tar -xvzf pytrash-2.0.0.tar.gz`
+3. `~# cd pytrash-2.0.0/slackbuild`
 4. `~# ./pytrash.SlackBuild`
-5. `~# upgradepkg --install-new --reinstall /tmp/pytrash-1.1.5-*.t?z`
+5. `~# upgradepkg --install-new --reinstall /tmp/pytrash-2.0.0-*.t?z`
 
 ##### Usage: pytrash \<option> [argument ...]
 ##### -h, --help
