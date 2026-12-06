@@ -1,30 +1,23 @@
-#! /usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 # checktrashdirs.py file is part of pytrash
 #
 # pytrash - implementation of the "trash" for Slackware linux
 # Home page: https://github.com/MyRequiem/pytrash
 #
-# Copyright (c) 2018 Vladimir MyRequiem Astrakhan, Russia
+# Copyright (c) 2018-2026 Vladimir MyRequiem Astrakhan, Russia
 # <mrvladislavovich@gmail.com>
 # All rights reserved
 # See LICENSE for details.
 
+"""Check if trash directories exist and create them if needed."""
 
-"""
-check if a trash dirs exists and create its if needed
-"""
+from __future__ import annotations
 
-from os import makedirs, path
+from pathlib import Path
 
 from .utils import get_trash_path
 
 
-def check_trash_dirs():
-    """
-    check if a trash dirs exists and create its if needed
-    """
+def check_trash_dirs() -> None:
+    """Ensure required FreeDesktop trash directories exist."""
     for tpath in get_trash_path():
-        if not path.exists(tpath):
-            makedirs(tpath)
+        Path(tpath).mkdir(parents=True, exist_ok=True)

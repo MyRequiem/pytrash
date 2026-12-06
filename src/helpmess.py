@@ -1,55 +1,54 @@
-#! /usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 # helpmess.py file is part of pytrash
 #
 # pytrash - implementation of the "trash" for Slackware linux
 # Home page: https://github.com/MyRequiem/pytrash
 #
-# Copyright (c) 2018 Vladimir MyRequiem Astrakhan, Russia
+# Copyright (c) 2018-2026 Vladimir MyRequiem Astrakhan, Russia
 # <mrvladislavovich@gmail.com>
 # All rights reserved
 # See LICENSE for details.
 
+"""Help messages and CLI usage formatting."""
 
-"""
-Help messages and usage
-"""
+from __future__ import annotations
 
 from .utils import get_colors
 
+USAGE_TEMPLATE = """Usage: pytrash <param> [param[, param ...]]
 
-def show_help_mess(error: bool = False) -> None:
-    """Usage: pytrash <param> [param[, param ...]]
-
-    {0}-h, --help{1}
+    {cyan}-h, --help{reset}
         Print this help message and exit.
 
-    {0}-d, --del <path> [path[ path ...]]{1}
-        Move files/dirs to trash (~/.local/share/Trash/).
+    {cyan}-d, --del <path> [path[ path ...]]{reset}
+        Move files or directories to the trash (~/.local/share/Trash/).
 
-    {0}-f, --find <pattern>{1}
+    {cyan}-f, --find <pattern>{reset}
         Search for files and directories in the trash.
 
-    {0}-r, --restore [pattern]{1}
-        Print list of files/dirs on trash with the possibility
-        of their recovery. If the pattern is specified, then
-        only matches with this pattern are displayed.
+    {cyan}-r, --restore [pattern]{reset}
+        List files and directories in the trash for interactive recovery.
+        If a pattern is specified, only matching entries are displayed.
 
-    {0}-c, --clear{1}
-        Clear trash.
+    {cyan}-c, --clear{reset}
+        Empty the trash permanently.
 
-    {0}-s, --size{1}
-        Show the size of the trash.
-"""
+    {cyan}-s, --size{reset}
+        Display the total size of the trash."""
 
+
+def show_help_mess(error: bool = False) -> None:  # noqa: FBT001, FBT002
+    """Display CLI usage instructions or raise an error on invalid flags."""
     colors = get_colors()
     if error:
-        print(('{0}Wrong parameters.{1} '
-               '\'pytrash --help\'{2} for help').format(colors['red'],
-                                                        colors['cyan'],
-                                                        colors['reset']))
-        raise SystemExit
+        error_msg = (
+            f"{colors['red']}Invalid arguments.{colors['reset']} "
+            f"Run {colors['cyan']}'pytrash --help'{colors['reset']} for help."
+        )
+        raise ValueError(error_msg)
 
-    # show usage
-    print(str(show_help_mess.__doc__).format(colors['cyan'], colors['reset']))
+    print(
+        USAGE_TEMPLATE.format(
+            cyan=colors["cyan"],
+            reset=colors["reset"],
+        ),
+    )

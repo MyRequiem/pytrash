@@ -26,9 +26,8 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-
 PRGNAM=pytrash
-VERSION=${VERSION:-1.1.5}
+VERSION=${VERSION:-2.0.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_myreq}
 
@@ -89,8 +88,7 @@ DOCS=$PKG/usr/doc/$PRGNAM-$VERSION
 mkdir -p $DOCS
 cat $CWD/$PRGNAM.SlackBuild > $DOCS/$PRGNAM.SlackBuild
 cat $CWD/README > $DOCS/README
-cp -a ../{AUTHORS,ChangeLog.txt,INSTALL,LICENSE,README.md} \
-    $DOCS
+cp -a ../{AUTHORS,ChangeLog.txt,INSTALL,LICENSE,README.md} $DOCS/
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
